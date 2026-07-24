@@ -3,7 +3,8 @@ require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const peticionesRoutes = require("./src/routes/peticiones.routes");
-
+const dashboardRoutes = require("./src/routes/dashboard.routes");
+const documentosRoutes = require("./src/routes/documentos.routes");
 const authRoutes = require("./src/routes/auth.routes");
 
 const app = express();
@@ -12,7 +13,6 @@ const PORT = process.env.PORT || 3000;
 const APP_NAME =
   process.env.APP_NAME || "Plataforma de Orientación y Peticiones Ciudadanas";
 const APP_ENV = process.env.APP_ENV || "development";
-const dashboardRoutes = require("./src/routes/dashboard.routes");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -21,15 +21,20 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/api/peticiones", peticionesRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/documentos", documentosRoutes);
 
 app.get("/", (req, res) => {
   res.send(`
     <h1>${APP_NAME}</h1>
+    <p>
+      <img src="./images/logo.avif" alt="Logo de la aplicación" width="200">
+    </p>
     <p>Proyecto final - Módulo 5</p>
     <p>Estado: aplicación base activa</p>
     <ul>
       <li><a href="/estado">Ver estado</a></li>
-      <li><a href="/peticion.html">Formulario de petición - Próxima clase</a></li>
+      <li><a href="/peticion.html">Formulario de petición</a></li>
+      <li><a href="/login.html">Formulario de inicio de sesión</a></li>
     </ul>
   `);
 });
